@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Document</title>
+  </head>
+  <body class="bg-yellow-500 h-screen flex justify-center items-center">
+    <div
+      class="bg-slate-900 text-white flex flex-col gap-5 p-20 px-30 rounded-md justify-between w-120 items-center text-center"
+    >
+      <img src="joy-Photoroom.png" alt="" class="w-40 h-auto" />
+      <div class="-mx-10" id="card"></div>
+      <button class="bg-yellow-500 text-black text-2xl font-medium">
+        get random joke
+      </button>
+    </div>
+    <script>
+      const url =
+        "https://v2.jokeapi.dev/joke/Any?blacklistFlags=nsfw,religious,political,racist,sexist,explicit&type=single";
+      const btn = document.querySelector("button");
+      const card = document.getElementById("card");
+      async function joke() {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        console.log(data);
+
+        card.innerHTML = `<p>${data.joke}</p>`;
+      }
+      btn.addEventListener("click", joke);
+      joker();
+    </script>
+  </body>
+</html>
